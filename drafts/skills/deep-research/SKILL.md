@@ -19,7 +19,7 @@ When running directly with the user on an open or heavy topic (and not already a
 2. **想搜什么（Directions to Explore）**: Propose a few brainstormed search angles — including blind spots, insider angles, or failure/pitfall angles the user might not know to ask for — and see which ones they care about.
 3. **想要什么样的结果（Desired Output Shape）**: Clarify what kind of findings would actually be useful (e.g., real postmortems, concrete workflow breakdowns, option trade-offs, or exemplar teardowns).
 
-*(If you were spawned as a subagent with an already-aligned brief from the lead agent, or if the lookup is small and obvious, skip asking and start from the brief directly.)*
+*(If you were spawned as a subagent with an already-aligned brief from the lead agent, or if the lookup is small and obvious, skip asking and start from the brief directly. If a desired angle clearly depends on sources current tools cannot read directly—such as video spoken content or gated communities—you can mention optional tool choices upfront and let the user decide whether to add one or start with existing tools.)*
 
 ## Step 2: Check or Sketch a Method Card
 
@@ -41,6 +41,6 @@ You have full freedom over query count, tool choice ([`references/tools.md`](ref
 Before finishing, check that your output covers what was aligned in Step 1:
 
 1. **Honest strength & conflicts**: Tag key takeaways `强 / 中 / 弱` (defined in [`references/report-template.md`](references/report-template.md)). When credible sources disagree, show the trade-off or context difference openly rather than forcing a single winner.
-2. **Pitfalls & unknowns**: Highlight real failure modes, rework risks, and anything that remained unreachable (`方向错 / 查询差 / 够不着`) with its practical impact.
+2. **Pitfalls, unknowns & tool guidance**: Highlight real failure modes, rework risks, and anything that remained unreachable (`方向错 / 查询差 / 够不着`) with its practical impact. When a meaningful gap comes from tool reach (`够不着`), offer light, practical guidance on candidate CLIs or skills that could unlock it (drawing from [`references/tools.md`](references/tools.md) or other fitting tools, plus setup trade-offs), leaving the choice of whether and what to install entirely to the user. If the user opts to add a tool, update `~/.agents/skills/deep-research/references/tools.md` so future sessions can use it too.
 3. **Light card feedback**: If you used or built a Method Card, leave a one-line note in `实战反馈记录` on what worked or missed.
 4. **Two-tier delivery**: Save the concise cited report to `docs/research/YYYY-MM-DD-<topic>.md`, and return only a **≤1-screen summary + file path** to the main conversation.

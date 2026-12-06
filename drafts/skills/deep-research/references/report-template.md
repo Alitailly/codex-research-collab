@@ -48,7 +48,7 @@ Adapt section depth to the question; keep prose crisp and scannable.
 
 ## Remaining Unknowns & Brief Search Trail
 
-- **未解缺口**: <what stayed unclear, why (方向错 / 查询差 / 够不着), and whether it matters>
+- **未解缺口**: <what stayed unclear, why (方向错 / 查询差 / 够不着), whether it matters, and optional tool suggestions if blocked by 够不着>
 - **有效路径备注**: <2–3 short notes on channels/queries that worked or missed, for future reuse>
 ```
 
@@ -65,6 +65,6 @@ Return only this concise summary to the main thread; leave full tables in the sa
 - 关键出处：<2–4 origin links>
 - 主要踩坑与分歧：<top 1–2 failure modes, disagreements, or rework risks>
 - 行内取舍建议：<1–2 decisions for the user to weigh>
-- 剩余未知：<honest gaps, if any>
-- 详细留档：`docs/research/YYYY-MM-DD-<topic>.md`（方法卡：`~/.codex/research-cards/<domain>.md`）
+- 剩余未知：<honest gaps; if blocked by 够不着, briefly note optional tool choices for the user>
+- 调研留档：`docs/research/YYYY-MM-DD-<topic>.md`（方法卡：`~/.codex/research-cards/<domain>.md`）
 ```

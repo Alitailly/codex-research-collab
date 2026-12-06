@@ -30,7 +30,9 @@ Read the current project's `GLOSSARY.md`, `docs/adr/`, and `docs/research/*.md`.
 ```
 
 5. **Glossary boundary**: keep external search terms in `~/.codex/research-cards/`; propose adding a researched concept to `GLOSSARY.md` only when it becomes part of this project's internal domain model and the user agrees.
-6. **Optional spot-check**: if the user doubts a high-rework conclusion, offer a one-off independent check by a fresh subagent (`fork_turns: "none"`) without revealing your preferred answer.
+6. **Optional spot-check & tool expansion**:
+   - if the user doubts a high-rework conclusion, offer a one-off independent check by a fresh subagent (`fork_turns: "none"`), passing only the neutral question and saved report path;
+   - if key evidence hits `够不着` because current tools cannot read a medium or platform (e.g., video transcripts or gated communities), briefly share practical CLI/skill options and trade-offs as guidance—leaving the choice of whether to install one (and update `~/.agents/skills/deep-research/references/tools.md`) or proceed with current evidence entirely to the user.
 
 ## Done Condition
 
