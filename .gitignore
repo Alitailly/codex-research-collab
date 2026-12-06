@@ -1,0 +1,12 @@
+*.bak
+.DS_Store
+Thumbs.db
+
+# Local design process, handoff, and issue-tracker scratchpad (kept local only)
+.scratch/
+outputs/
+docs/
+HANDOFF.md
+AGENTS.md
+GLOSSARY.md
+work/
