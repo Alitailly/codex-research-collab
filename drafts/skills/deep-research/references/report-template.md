@@ -15,7 +15,7 @@
 Written exclusively by the Lead Agent after user confirmation and before dispatching parallel Deep Pass subagents.
 
 ```markdown
-# 搜索卡尺：<Topic Title>
+# 项目搜索卡尺：<Topic Title>
 
 - **Date**: YYYY-MM-DD
 - **Based on Method Card**: `~/.codex/research-cards/<domain>.md` (reused / updated / newly created)
@@ -76,7 +76,7 @@ Returned by the single Scout Pass subagent for user review and Lead Agent lockin
 
 ---
 
-## 3. Deep Pass Saved File Template (`docs/research/YYYY-MM-DD-<topic>.md`)
+## 3. Deep Pass Saved File Template (`docs/research/YYYY-MM-DD-<topic>-<slice>.md`)
 
 Adapt section depth to the question; keep prose crisp and scannable.
 
@@ -132,5 +132,5 @@ Return only this concise summary to the main thread; leave full tables in the sa
 - 行内取舍建议：<1–2 decisions for the user to weigh>
 - 剩余未知：<honest gaps; if blocked by 够不着, briefly note optional tool choices>
 - 卡尺反馈：<1–2 lines for Lead Agent to review & merge into global Method Card>
-- 调研留档：`docs/research/YYYY-MM-DD-<topic>.md`（依据卡尺：`docs/research/YYYY-MM-DD-<topic>-yardstick.md`）
+- 调研留档：`docs/research/YYYY-MM-DD-<topic>-<slice>.md`（依据卡尺：`docs/research/YYYY-MM-DD-<topic>-yardstick.md`）
 ```
