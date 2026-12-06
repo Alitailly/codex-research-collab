@@ -1,0 +1,5 @@
+interface:
+  display_name: "Grill with Research"
+  short_description: "Grill a design with primary-source research and docs"
+policy:
+  allow_implicit_invocation: false
