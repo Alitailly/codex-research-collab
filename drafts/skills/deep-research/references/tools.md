@@ -12,6 +12,7 @@ Pick tools by the **type of primary evidence** needed, following the preferred �
 ## Guidance & Tool Expansion
 
 - **Read-only during active search**: While running a research pass, stick to read-only commands with currently available tools rather than installing packages silently in the background.
-- **Read full sources on key claims**: Open the full source page for every Source Ledger entry (use the Dynamic Pages slot whenever `web_search` only gives snippets).
+- **Scout Pass fast-channel & fail-fast discipline**: During lightweight `Scout Pass` (2–4 venues max, 1–2 opened samples per venue), prefer fast channels (`web_search`, `curl.exe -sL "https://r.jina.ai/<url>"`) before `browser`. If a venue hits a login wall, paywall, or anti-bot gate, **fail fast to `够不着`** instead of grinding retries.
+- **Read full sources on key claims**: Open the full source page for every Source Ledger entry in `Deep Pass` (use the Dynamic Pages slot whenever `web_search` only gives snippets).
 - **Advise when blocked (`够不着`), let the user choose**: If preferred and fallback options cannot reach valuable primary evidence (e.g., missing video captions, login walls, closed social platforms), log `够不着` honestly and downgrade claim strength—and briefly suggest practical tool options that could solve that specific gap (from the examples above or any better-fitting CLI/skill), noting trade-offs such as zero-config vs. account/cookie setup so the user can decide freely.
 - **Persist user-approved additions**: When the user chooses to install a new tool, help verify it and update `~/.agents/skills/deep-research/references/tools.md` (promoting it into Preferred or Fallback) so future conversations inherit it automatically.

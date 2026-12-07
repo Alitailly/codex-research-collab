@@ -162,6 +162,33 @@ if (-not (Test-Path -LiteralPath $pilotGlossaryPath -PathType Leaf)) {
     Write-CheckResult -Passed $isClean -Label 'Clean pilot\GLOSSARY.md' -Detail "hasHeader=$hasHeader, externalLeak=$hasExternalLeak"
 }
 
+# 6. Static cross-file contract assertions (map.md handoff, 1-2 sample cap, 4-item gate, Method Card paused)
+$deepSkillText = Get-Content -LiteralPath (Join-Path $homeDir '.agents\skills\deep-research\SKILL.md') -Raw -Encoding UTF8
+$grillSkillText = Get-Content -LiteralPath (Join-Path $homeDir '.agents\skills\grill-with-research\SKILL.md') -Raw -Encoding UTF8
+$templateText = Get-Content -LiteralPath (Join-Path $homeDir '.agents\skills\deep-research\references\report-template.md') -Raw -Encoding UTF8
+$researcherText = Get-Content -LiteralPath (Join-Path $homeDir '.codex\agents\researcher.toml') -Raw -Encoding UTF8
+$pilotAgentsText = Get-Content -LiteralPath (Join-Path $pilotDir 'AGENTS.md') -Raw -Encoding UTF8
+
+$noLegacy23Samples = -not (
+    ($deepSkillText -match '2[–-]3\s*(real|verified)?\s*samples') -or
+    ($templateText -match '2[–-]3\s*(verified|opened)?\s*sample') -or
+    ($researcherText -match '2[–-]3\s*real\s*samples')
+)
+$has12Samples = ($deepSkillText -match '1[–-]2\s*(real|verified)') -and ($templateText -match '1[–-]2') -and ($researcherText -match '1[–-]2\s*real\s*samples')
+Write-CheckResult -Passed ($noLegacy23Samples -and $has12Samples) -Label 'Scout sample cap unified at 1-2 across skills/template/researcher'
+
+$hasMapHandoff = ($grillSkillText -match 'docs/map\.md') -and ($deepSkillText -match 'docs/map\.md') -and ($researcherText -match 'docs/map\.md') -and ($pilotAgentsText -match 'docs/map\.md')
+Write-CheckResult -Passed $hasMapHandoff -Label 'docs/map.md read-only handoff present across all entrypoints'
+
+$hasRound1OverrideAndFreeze = ($grillSkillText -match 'Round 1 overrides') -and ($grillSkillText -match 'send_message') -and ($deepSkillText -match 'send_message')
+Write-CheckResult -Passed $hasRound1OverrideAndFreeze -Label 'Round 1 no-recommendation override & mid-flight send_message ban present'
+
+$has4ItemGate = ($grillSkillText -match '4-Item') -and ($deepSkillText -match '4-Item') -and ($templateText -match '4-Item')
+Write-CheckResult -Passed $has4ItemGate -Label '4-Item transparent yardstick confirmation gate present'
+
+$hasMethodCardPaused = ($deepSkillText -match 'PAUSED during pilot tuning') -and ($grillSkillText -match 'paused during pilot tuning') -and ($researcherText -match 'paused during pilot tuning') -and ($pilotAgentsText -match 'paused during pilot tuning')
+Write-CheckResult -Passed $hasMethodCardPaused -Label 'Global Method Card read/write marked paused during pilot tuning'
+
 Write-Host ''
 if ($failures -eq 0) {
     Write-Host 'ALL CHECKS PASSED (0 failures).' -ForegroundColor Green
