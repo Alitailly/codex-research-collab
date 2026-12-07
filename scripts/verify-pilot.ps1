@@ -189,6 +189,16 @@ Write-CheckResult -Passed $has4ItemGate -Label '4-Item transparent yardstick con
 $hasMethodCardPaused = ($deepSkillText -match 'PAUSED during pilot tuning') -and ($grillSkillText -match 'paused during pilot tuning') -and ($researcherText -match 'paused during pilot tuning') -and ($pilotAgentsText -match 'paused during pilot tuning')
 Write-CheckResult -Passed $hasMethodCardPaused -Label 'Global Method Card read/write marked paused during pilot tuning'
 
+$toolsText = Get-Content -LiteralPath (Join-Path $homeDir '.agents\skills\deep-research\references\tools.md') -Raw -Encoding UTF8
+$hasDualHostPortability = (
+    ($grillSkillText -match 'TypeName:\s*"self"') -and
+    ($deepSkillText -match 'TypeName:\s*"self"') -and
+    ($pilotAgentsText -match 'TypeName:\s*"self"') -and
+    ($toolsText -match 'search_web') -and
+    ($toolsText -match 'web_search')
+)
+Write-CheckResult -Passed $hasDualHostPortability -Label 'Cross-host Codex & Antigravity portability (TypeName: self + dual web search slots)'
+
 Write-Host ''
 if ($failures -eq 0) {
     Write-Host 'ALL CHECKS PASSED (0 failures).' -ForegroundColor Green

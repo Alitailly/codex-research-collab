@@ -1,6 +1,6 @@
 ---
 name: deep-research
-description: Cross-domain, primary-source research for unfamiliar domains, tool/architecture choices, community pitfalls, or creative/video craft topics; anchors on docs/map.md user constraints, runs a lightweight Scout Pass to lock a Search Yardstick via a 4-item confirmation gate before parallel Deep Pass searches, saves cited reports to docs/research/, and returns a 1-screen summary. For a quick factual or single-library API lookup, answer directly or use mattpocock-skills:research instead.
+description: Cross-domain, primary-source research for unfamiliar domains, tool/architecture choices, community pitfalls, or creative/video craft topics; anchors on docs/map.md user constraints, runs a lightweight Scout Pass to lock a Search Yardstick via a 4-item confirmation gate before parallel Deep Pass searches, saves cited reports to docs/research/, and returns a 1-screen summary. For a quick factual or single-library API lookup, answer directly or use research (mattpocock-skills:research) instead.
 ---
 
 Run deep research as a strict two-stage **Scout-first workflow**: anchor on the user's real constraints, lock a **项目搜索卡尺** via explicit 4-item confirmation, then fan out read-only Deep Pass subagents. Answer directly for trivial single-answer factual lookups.
@@ -19,9 +19,9 @@ Stay in **director mode**: delegate all web scouting and deep searching to subag
 
 1. **Constraint & Reality Alignment (No Capability Guessing)**:
    - If `docs/map.md` exists, read it and confirm it still reflects the user's current `Notes` and `Out of scope`.
-   - If `docs/map.md` does **not** exist (standalone `$deep-research`), run 1 concise alignment turn to confirm the user's goal, `现状底牌（Notes）`, `明确不做（Out of scope）`, and desired output shape—**never guess or assume user capabilities**. Embed `Notes` and `Out of scope` verbatim in every subagent dispatch prompt and tell the subagent not to look for `docs/map.md`.
+   - If `docs/map.md` does **not** exist (standalone `$deep-research` or `/deep-research`), run 1 concise alignment turn (using interactive choice cards such as `ask_question` when available) to confirm the user's goal, `现状底牌（Notes）`, `明确不做（Out of scope）`, and desired output shape—**never guess or assume user capabilities**. Embed `Notes` and `Out of scope` verbatim in every subagent dispatch prompt and tell the subagent not to look for `docs/map.md`.
 2. **Single Lightweight Scout Pass (Hybrid Branching + Silent Wait)**:
-   - Spawn **one** `researcher` subagent (`fork_turns: "none"`) in **Scout Pass** mode, passing `docs/map.md` (if present) or verbatim `Notes` & `Out of scope` as its first read-only input.
+   - Spawn **one** fresh-context, network-capable subagent (`agent_type: "researcher"` with `fork_turns: "none"` in Codex; `TypeName: "self"` in Antigravity, respecting active model policies such as `Model: "flash"` and **never** using Antigravity's offline built-in `research` sandbox) in **Scout Pass** mode, passing `docs/map.md` (if present) or verbatim `Notes` & `Out of scope` as its first read-only input.
    - **Hybrid branching rule**: Settle major branching premises (e.g., target platform/carrier) upfront whenever the user can choose. If a branching premise is marked `Fog` in `docs/map.md` because the user lacks domain facts to pick, instruct Scout **not** to guess a single platform—run a **Phase 1 lightweight route-comparison scout** first so the user can choose the route, then run a focused Phase 2 yardstick scout only if downstream craft research needs a route-specific yardstick.
    - **Freeze & silent wait**: Freeze `docs/map.md` while Scout runs; **never send mid-flight `send_message` additions**. If a major constraint changes mid-flight, discard and respawn cleanly.
 3. **4-Item Transparent Confirmation Gate & Exclusive Yardstick Save**:
@@ -32,7 +32,7 @@ Stay in **director mode**: delegate all web scouting and deep searching to subag
      4. **下一步并行深搜分工**（2–4 个正交切块）。
    - Only after the user explicitly confirms, **the Lead Agent exclusively writes** `docs/research/YYYY-MM-DD-<topic>-yardstick.md`.
 4. **Parallel Read-Only Deep Pass & Synthesis**:
-   - Spawn 1–4 parallel `researcher` subagents (`fork_turns: "none"`) along orthogonal slices, giving each a unique output path (`docs/research/YYYY-MM-DD-<topic>-<slice>.md`), `docs/map.md` (or verbatim `Notes` & `Out of scope`), and the locked `yardstick.md` as read-only inputs. Freeze `docs/map.md` and do not interrupt mid-flight. Synthesize their returned `一屏摘要` for the user.
+   - Spawn 1–4 parallel fresh-context, network-capable subagents (`researcher` with `fork_turns: "none"` in Codex; `TypeName: "self"` in Antigravity) along orthogonal slices, giving each a unique output path (`docs/research/YYYY-MM-DD-<topic>-<slice>.md`), `docs/map.md` (or verbatim `Notes` & `Out of scope`), and the locked `yardstick.md` as read-only inputs. Freeze `docs/map.md` and do not interrupt mid-flight. Synthesize their returned `一屏摘要` for the user.
 
 ## Mode A: Scout Pass（轻量查前探索 — 限域快探，对齐底牌）
 
@@ -42,7 +42,7 @@ Run as a single subagent prior to parallel deep search. Your job is fast, high-s
 2. **Hard Lightweight Budget**:
    - Probe **2–4 candidate venues max** across relevant carriers using [`references/tools.md`](references/tools.md).
    - Open only **1–2 real samples per candidate venue** beyond snippets—just enough to prove the venue opens cleanly, has real information density, and fits `Notes`. Never do frame-by-frame teardowns or gather large sample sets in Scout Pass.
-   - Prefer fast channels (`web_search`, `curl.exe -sL "https://r.jina.ai/..."`) before `browser`; **fail fast to `够不着`** on login walls or anti-bot gates instead of grinding retries.
+   - Prefer fast channels (`web_search` / `search_web`, `curl.exe -sL "https://r.jina.ai/..."`) before `browser`; **fail fast to `够不着`** on login walls or anti-bot gates instead of grinding retries.
 3. **Complete all 5 concise deliverables** (format in [`references/report-template.md`](references/report-template.md)):
    - **Break Outsider Phrasing**: Chinese insider terms, original-language terms, and failure/postmortem terms backed by origin URLs.
    - **Cross-Carrier Live Venue Test**: 2–4 tested venues separated into **primary goldmines** (1–2 opened sample links each) and **reprint/marketing/noise traps**.
